@@ -26,8 +26,12 @@ console.log(1 - 1); // 0
 console.log(2 * 3); // 6
 console.log(10 / 4); // 2.5
 
+// order of operations (PEMDAS) applies
+console.log(1 + 2 * 3); // 7 (distinctly NOT 9)
+
 // remainder of dividing 10 by 4 (called "modulo")
 console.log(10 % 4); // 2
+// in terms of order of operations, it's done with multiplication and division
 
 console.log(1 / 0); // Infinity
 console.log(0 / 0); // NaN
@@ -47,6 +51,7 @@ Variable names can use letters, numbers, underscores, dashes, and dollar signs. 
 
 ```js
 let variable; // making a new variable
+// you can only make a variable once
 
 variable = 'something'; // setting a variable
 
@@ -56,8 +61,11 @@ variable = 2;
 console.log(variable); // 2
 variable = variable + 1;
 console.log(variable); // 3
-variable++; // (same as doing variable = variable + 1);
+variable++; // same as doing variable = variable + 1
 console.log(variable); // 4
+
+variable--; // same as doing variable = variable - 1
+// there is no such thing as variable**
 
 variable = 0;
 console.log(variable); // 0
@@ -95,6 +103,34 @@ console.log(arr2); // [1, 2, 'new item', 4, 5]
 console.log(arr2.length); // 5
 ```
 
+## strings
+
+Strings are like arrays of characters.
+
+```js
+let str = 'sheep';
+console.log(str); // 'sheep'
+console.log(str.length); // 5
+console.log(str[1]); // 'h'
+console.log(str[0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0][0]); // 's'
+```
+`.slice(a, b)` takes a portion of the string from position a up to before position b so that it includes the character at position a but not position b.
+```js
+console.log(str.slice(1, 3)); // he
+```
+You can "add" strings together like this:
+```js
+console.log('string' + 'sheep'); // 'stringsheep'
+```
+Be careful! If you try to add two numbers but one of them happens to be a string...
+```js
+console.log(1 + '1'); // 11
+```
+You can convert strings to numbers like this:
+```js
+console.log(+'1'); // 1
+```
+
 ## if _ then _, if _ then _ else _
 
 ```js
@@ -107,6 +143,130 @@ if (condition) {
 } else {
   code2
 }
+
+if (cond1) {
+  code1
+} else if (cond2) {
+  code2
+} else if (cond3) {
+  code3
+} else {
+  code4
+}
+```
+
+## logic
+
+```
+let a = 3, b = 4;
+console.log(a < b); // true
+console.log(a > 3); // false
+console.log(a >= 3); // true
+console.log(4 === b); // true
+console.log(2 !== a); // true
+
+let c = true, d = false;
+
+// or operator - only one of the two has to be true
+console.log(c || d); // true
+
+// and operator - both have to be true
+console.log(c && d); // false
+
+// not operator
+console.log(!c); // false
+
+// order of operations, PEMDAS, then equation/comparison signs, then and, then or
+console.log(3 + 3 * 2 > 1 || 2 - 4 <= 6 / (2 + 2)); // true
+```
+Be careful that you do `===` not `=` when checking for equality. This will still work:
+```js
+if (a = 5) {
+  // ...
+}
+```
+and `a = 5` will always be true because JavaScript is weird*. You can avoid this by putting the value first (`5 === a` or `'string' === a`) so when you instead accidentally use `=` it'll give an error.
+
+*It's setting `a` to 5, and setting a variable returns the new value, so `a = 5` returns 5. Nonzero numbers like 5 are considered true in JavaScript, so the if statement will always run.
+
+Different types are not equal to each other.
+```js
+console.log(1 === '1'); // false
+```
+You have to convert one type to the other beforehand.
+```js
+console.log(1 + '' === '1'); // true
+console.log(1 === +'1'); // true
+```
+
+## loops
+The `while` loop is like the repeat until _ block in Scratch, except it's the opposite. It keeps looping *while* its condition is true until it becomes false.
+
+```js
+let n = 0;
+while (n < 3) {
+  console.log(n);
+  n++;
+}
+```
+and this happens:
+> (n is less than 3)
+>
+> `0`
+>
+> (n gets incremented to 1)
+>
+> (n is less than 3)
+>
+> `1`
+>
+> (n gets incremented to 2)
+>
+> (n is less than 3)
+>
+> `2`
+>
+> (n gets incremented to 3)
+>
+> (n is **not** less than 3)
+
+There's a more concise way to write that using a for loop:
+
+```js
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+```
+
+```js
+for (beginning; check; endOfEveryLoop) {
+  body
+}
+```
+The `beginning` part is always run first; you can use this to make some variables. Then before every loop, it checks if `check` is true; if so, it'll run `body` then `endOfEveryLoop`, and then loop again and run `check` and so on. When `check` is false, it'll stop.
+
+In either loop you can use `break;` to stop the loop.
+
+There's many ways to loop through an array.
+
+```js
+let n = 0;
+while (n < array.length) {
+  console.log(array[n]);
+  n++;
+}
+
+for (let i = 0; i < array.length; i++) {
+  console.log(array[i]);
+}
+
+for (let item of array) {
+  console.log(item);
+}
+
+array.forEach(item => {
+  console.log(item);
+});
 ```
 
 ## ask _ and wait / answer
@@ -125,3 +285,25 @@ while ('a' !== answer[0]) {
   answer = prompt('Actually type in a word that starts with a:', answer);
 }
 ```
+
+## custom blocks
+
+```js
+function sayHello(name) {
+  console.log('Hello, ' + name + '!');
+}
+sayHello('Billy'); // Hello, Billy!
+```
+
+Functions can also return values that you can use.
+```js
+function toKelvin(celsius) {
+  return celsius + 273;
+}
+let temperature = +prompt('Enter a temperature in Celsius');
+console.log(temperature + '°C = ' + toKelvin(temperature) + 'K');
+```
+
+## time
+
+`Date.now()` returns the number of milliseconds since some time long ago. You can perform some intense maths to extract the current second/minute/hour from it using % (the remainder operator) and /.
