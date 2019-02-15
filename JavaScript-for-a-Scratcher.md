@@ -307,3 +307,58 @@ console.log(temperature + '°C = ' + toKelvin(temperature) + 'K');
 ## time
 
 `Date.now()` returns the number of milliseconds since some time long ago. You can perform some intense maths to extract the current second/minute/hour from it using % (the remainder operator) and /.
+
+## delays
+
+You can wait for some time using `setTimeout`:
+
+```js
+setTimeout(() => {
+  console.log('a second has passed!');
+}, 1000); // in milliseconds
+```
+
+Note that the rest of the JavaScript not inside the setTimeout will continue running.
+
+```js
+console.log('Begin the race!');
+setTimeout(() => {
+  console.log('Oh no I lost!');
+}, 100);
+console.log('Ha, I win!');
+```
+
+## HTML
+
+You can make a simple web page for your JavaScript. Your JavaScript goes in `<script>` tags:
+```html
+<script>
+// JavaScript here
+</script>
+```
+You can get user input using `<input>` and `<button>` tags, and set the HTML of some `<span>` tags to display output. Add `id` attributes to specify which element to select.
+```html
+Distance calculator!
+<br>
+Difference in X: <input id="x">
+<br>
+Difference in Y: <input id="y">
+<br>
+<button id="calculate">Calculate!</button>
+<br>
+<span id="output"></span>
+
+<script>
+let xInput = document.getElementById('x'); // gets an HTML element
+let yInput = document.getElementById('y');
+let calculateBtn = document.getElementById('calculate');
+let output = document.getElementById('output');
+
+calculateBtn.onclick = () => { // when user clicks on Calculate! button
+  let diffX = +xInput.value; // get input value and convert to number
+  let diffY = +yInput.value;
+  let distance = Math.sqrt(diffX * diffX + diffY * diffY);
+  output.innerHTML = 'The distance is ' + distance;
+};
+</script>
+```
