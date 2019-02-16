@@ -101,7 +101,11 @@ arr2.splice(2, 0, 'new item'); // inserts new item at position 2
 console.log(arr2); // [1, 2, 'new item', 4, 5]
 
 console.log(arr2.length); // 5
+console.log(arr2.includes(2)); // true
+console.log(arr2.indexOf(2)); // 1
+console.log(arr2.indexOf(3456)); // -1
 ```
+`.indexOf()` returns the position of the first occurence of an item in an array. It returns `-1` if the array doesn't have the item.
 
 ## strings
 
@@ -230,7 +234,7 @@ and this happens:
 >
 > (n is **not** less than 3)
 
-There's a more concise way to write that using a for loop:
+There's a more concise way to write that using a for loop (repeat _ times):
 
 ```js
 for (let i = 0; i < 3; i++) {
